@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Do you love me?</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: linear-gradient(#ffe6f0, #ffcce0);
+      overflow: hidden;
+      margin-top: 100px;
+    }
+
+    h1 {
+      color: #ff4d88;
+      animation: fadeIn 2s ease;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yesBtn {
+      background-color: #ff66a3;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #ccc;
+      font-size: 12px;
+      position: absolute;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff66a3;
+      font-size: 20px;
+      animation: floatUp 5s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+
+<body>
+
+  <audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+  </audio>
+
+  <h1>Do you love me? 🥺</h1>
+
+  <button id="yesBtn" onclick="goNext()">Yesss 🩷</button>
+  <button id="noBtn" onmouseover="moveButton()">No :(</button>
+
+  <script>
+    function goNext() {
+      document.getElementById("music").play();
+
+      setTimeout(() => {
+        window.location.href = "love.html";
+      }, 800);
+    }
+
+    function moveButton() {
+      let x = Math.random() * (window.innerWidth - 100);
+      let y = Math.random() * (window.innerHeight - 100);
+
+      let btn = document.getElementById("noBtn");
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+    }
+
+    function createHeart() {
+      let heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
